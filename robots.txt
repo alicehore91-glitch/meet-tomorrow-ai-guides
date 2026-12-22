@@ -1,0 +1,5 @@
+# 如更换 GitHub 用户名或仓库名，只需同步修改下面 Sitemap 地址即可。
+User-agent: *
+Allow: /
+
+Sitemap: https://alicehore91-glitch.github.io/meet-tomorrow-ai-guides/sitemap.xml

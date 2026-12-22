@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>遇见明天 AI · ChatGPT Plus / Pro 与 Codex 中文指南</title>
+  <meta name="description" content="排查 Codex CLI 重连，整理换号前的 Memory 和 Projects，核对 ChatGPT Plus / Pro 订阅与升级选项。" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <link rel="canonical" href="https://alicehore91-glitch.github.io/meet-tomorrow-ai-guides/" />
+  <link rel="icon" type="image/svg+xml" href="./assets/brand-mark.svg" />
+  <link rel="apple-touch-icon" href="./assets/logo.png" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:site_name" content="遇见明天 AI 指南" />
+  <meta property="og:title" content="遇见明天 AI · ChatGPT Plus / Pro 与 Codex 中文指南" />
+  <meta property="og:description" content="排查 Codex CLI 重连，整理换号前的 Memory 和 Projects，核对 ChatGPT Plus / Pro 订阅与升级选项。" />
+  <meta property="og:url" content="https://alicehore91-glitch.github.io/meet-tomorrow-ai-guides/" />
+  <meta property="og:image" content="https://alicehore91-glitch.github.io/meet-tomorrow-ai-guides/assets/og-banner.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="遇见明天 AI · ChatGPT Plus / Pro 与 Codex 中文指南" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="遇见明天 AI · ChatGPT Plus / Pro 与 Codex 中文指南" />
+  <meta name="twitter:description" content="排查 Codex CLI 重连，整理换号前的 Memory 和 Projects，核对 ChatGPT Plus / Pro 订阅与升级选项。" />
+  <meta name="twitter:image" content="https://alicehore91-glitch.github.io/meet-tomorrow-ai-guides/assets/og-banner.png" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('mt-guide-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "遇见明天 AI · ChatGPT Plus / Pro 与 Codex 中文指南",
+      "url": "https://alicehore91-glitch.github.io/meet-tomorrow-ai-guides/",
+      "description": "排查 Codex CLI 重连，整理换号前的 Memory 和 Projects，核对 ChatGPT Plus / Pro 订阅与升级选项。",
+      "inLanguage": "zh-CN",
+      "publisher": {
+        "@type": "Organization",
+        "name": "遇见明天 AI / Meet Tomorrow AI",
+        "url": "https://meettomorrowai.com/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "浏览器能用，能说明 Codex 的网络也正常吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "浏览器和终端可能使用不同的代理设置。即使出口地区一致，也只能说明这一次看到的地区相同。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "搬家工具会把历史对话和文件搬进新号吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "它帮你整理允许带走的文字。项目文件、历史对话和订阅权益不会随这份文字一起转移。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Plus 升 Pro 需要补多少？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "先确认原订阅是否符合升级条件，再看报价里列出的抵扣和应付金额。直接用两档标价相减可能算错。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "在编辑器里能查到什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "公开查价工具只返回在售档位的参考价。个人升级差额和实际开放的付款方式请在结账时核对。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f5f2;
+      --surface: #fffefa;
+      --soft: #efede8;
+      --ink: #242327;
+      --muted: #5d5855;
+      --line: #dfd9d1;
+      --accent: #9a5236;
+      --accent-soft: #f3e8df;
+      --accent-border: #e3cbbb;
+      --btn-bg: #1e1d20;
+      --btn-ink: #f8f5f0;
+      --btn-hover: #3a3432;
+      --good: #2d6f4e;
+      --good-bg: #ebf4ef;
+      --shadow: 0 2px 4px rgba(36, 35, 39, 0.04), 0 12px 32px rgba(36, 35, 39, 0.05);
+      --serif: "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif;
+      --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Inter", system-ui, -apple-system, sans-serif;
+      --mono: "SF Mono", "Menlo", ui-monospace, SFMono-Regular, monospace;
+      --max: 1080px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #18171a;
+        --surface: #222125;
+        --soft: #2a282d;
+        --ink: #f4efe9;
+        --muted: #b6aeaa;
+        --line: #3b373b;
+        --accent: #e4a786;
+        --accent-soft: #332724;
+        --accent-border: #5a4037;
+        --btn-bg: #f1e8df;
+        --btn-ink: #1f1c1e;
+        --btn-hover: #e5cdbc;
+        --good: #7dc69f;
+        --good-bg: #1f3328;
+        --shadow: 0 4px 20px rgba(0, 0, 0, 0.28);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #18171a;
+      --surface: #222125;
+      --soft: #2a282d;
+      --ink: #f4efe9;
+      --muted: #b6aeaa;
+      --line: #3b373b;
+      --accent: #e4a786;
+      --accent-soft: #332724;
+      --accent-border: #5a4037;
+      --btn-bg: #f1e8df;
+      --btn-ink: #1f1c1e;
+      --btn-hover: #e5cdbc;
+      --good: #7dc69f;
+      --good-bg: #1f3328;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.28);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.72;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 420px at 82% -60px, color-mix(in srgb, var(--accent-soft) 72%, transparent), transparent 72%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; height: auto; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.9em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      overflow-wrap: anywhere;
+    }
+    code.promo-inline { white-space: nowrap; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 62px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand img { width: 28px; height: 28px; border-radius: 7px; }
+    .topnav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .topnav a { white-space: nowrap; transition: color 0.18s ease; }
+    .topnav a:hover { color: var(--accent); }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .theme-btn:hover { color: var(--ink); border-color: var(--accent-border); }
+
+    /* Hero */
+    .hero { padding: 48px 0 36px; }
+    .hero-card {
+      position: relative;
+      background: radial-gradient(circle at top right, color-mix(in srgb, var(--accent) 13%, transparent), transparent 245px), var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 46px 48px 40px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(30px, 4.4vw, 48px);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+      margin: 0 0 16px;
+      position: relative;
+    }
+    .hero h1 .accent { color: var(--accent); }
+    .hero-lead {
+      font-size: 17px;
+      line-height: 1.68;
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 0 26px;
+      position: relative;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+      position: relative;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 650;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+      border: 1px solid var(--btn-bg);
+    }
+    .btn-primary:hover { background: var(--btn-hover); border-color: var(--btn-hover); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+    .btn-secondary:hover { border-color: var(--accent-border); background: var(--accent-soft); color: var(--accent); }
+
+    .promo-strip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px 8px 14px;
+      border-radius: 14px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      font-size: 14px;
+      color: var(--muted);
+      position: relative;
+    }
+    .promo-strip code {
+      background: var(--surface);
+      color: var(--accent);
+      font-weight: 700;
+      border-color: var(--accent-border);
+      padding: 3px 8px;
+    }
+    .copy-btn {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .copy-btn:hover { border-color: var(--accent-border); color: var(--accent); }
+    .copy-btn.copied { background: var(--good-bg); border-color: var(--good); color: var(--good); }
+
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .quick-links a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+    .quick-links a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+    /* Sections */
+    section.block { scroll-margin-top: 72px; padding: 34px 0; }
+    .section-head { margin-bottom: 22px; }
+    .section-head h2 {
+      font-family: var(--serif);
+      font-size: clamp(23px, 3vw, 31px);
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+    }
+    .section-head p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    /* Advantages Grid */
+    .adv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .adv-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .adv-card.wide { grid-column: span 2; }
+    .adv-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .adv-card h3 { font-size: 16px; line-height: 1.45; margin: 0 0 6px; }
+    .adv-card p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.65; }
+    .adv-card a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+    /* Steps */
+    .steps-list { display: grid; gap: 22px; }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 26px 28px;
+      min-width: 0;
+    }
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .step-head h3 { font-size: 19px; line-height: 1.35; margin: 0; }
+    .step-card > p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 15px;
+      overflow-wrap: anywhere;
+    }
+    .step-card > p a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    figure.shot {
+      margin: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--soft);
+    }
+    figure.shot img { width: 100%; height: auto; display: block; }
+    figure.shot figcaption {
+      padding: 9px 14px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    /* FAQ */
+    .faq-list { display: grid; gap: 10px; }
+    details.faq-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 0 20px;
+      box-shadow: var(--shadow);
+    }
+    details.faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px 0;
+      font-size: 16px;
+      font-weight: 650;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 20px;
+      line-height: 1;
+      color: var(--accent);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+    details.faq-item[open] summary::after { transform: rotate(45deg); }
+    details.faq-item .faq-body {
+      padding: 0 0 18px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.72;
+      border-top: 1px solid var(--line);
+      padding-top: 13px;
+    }
+    details.faq-item .faq-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+    /* Footer */
+    footer.site-footer {
+      margin-top: 34px;
+      padding: 28px 0 44px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .footer-brand img { width: 22px; height: 22px; border-radius: 6px; }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+    }
+    .footer-links a:hover { color: var(--accent); }
+
+    @media (max-width: 900px) {
+      .topnav { display: none; }
+      .adv-grid { grid-template-columns: 1fr; }
+      .adv-card.wide { grid-column: auto; }
+    }
+
+    @media (max-width: 640px) {
+      .container, .topbar-inner { padding-left: 16px; padding-right: 16px; }
+      .topbar-inner { height: 56px; }
+      .hero { padding: 20px 0 22px; }
+      .hero-card { padding: 26px 20px 24px; border-radius: 18px; }
+      .hero-lead { font-size: 15.5px; }
+      .hero-ctas { flex-direction: column; align-items: stretch; }
+      .btn { width: 100%; }
+      .promo-strip { width: 100%; justify-content: space-between; }
+      section.block { padding: 24px 0; }
+      .step-card { padding: 18px 16px; border-radius: 16px; }
+      .step-head { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .step-head h3 { font-size: 17px; }
+      details.faq-item { padding: 0 16px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://meettomorrowai.com/?ch=gh" rel="noopener">
+        <img src="./assets/brand-mark.svg" alt="遇见明天 AI" width="28" height="28" />
+        <span>遇见明天 AI</span>
+      </a>
+      <nav class="topnav" aria-label="页面导航">
+        <a href="#why">工具与指南</a>
+        <a href="#steps">4 步流程</a>
+        <a href="#faq">高频问答</a>
+      </nav>
+      <div class="topbar-actions">
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="切换浅色或深色主题">切换主题</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-card">
+        <div class="eyebrow">遇见明天 AI / Meet Tomorrow AI</div>
+        <h1 id="hero-title">ChatGPT 与 Codex<br /><span class="accent">中文排障指南</span></h1>
+        <p class="hero-lead">排查 Codex CLI 重连，整理换号前的 Memory 和 Projects，核对 ChatGPT Plus / Pro 订阅与升级选项。</p>
+
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="https://meettomorrowai.com/r/MT01" rel="noopener">打开官方优惠入口 →</a>
+          <a class="btn btn-secondary" href="https://meettomorrowai.com/account-check?ch=gh" rel="noopener">免费账号体检</a>
+        </div>
+
+        <div class="promo-strip">
+          <span>官方优惠码</span>
+          <code id="promoCode">MT01</code>
+          <button class="copy-btn" id="copyPromo" type="button">复制</button>
+        </div>
+
+        <nav class="quick-links" aria-label="官方快捷工具">
+          <a href="https://meettomorrowai.com/?ch=gh" rel="noopener">官网首页</a>
+          <a href="https://meettomorrowai.com/check?ch=gh" rel="noopener">出口 IP 检测</a>
+          <a href="https://meettomorrowai.com/help?ch=gh" rel="noopener">帮助与麦麦客服</a>
+          <a href="https://meettomorrowai.com/lookup?ch=gh" rel="noopener">免注册查单</a>
+          <a href="https://meettomorrowai.com/skill?ch=gh" rel="noopener">本机 Skill / MCP</a>
+          <a href="https://meettomorrowai.com/guides?ch=gh" rel="noopener">全部排障指南</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="why" aria-labelledby="why-title">
+      <div class="section-head"><h2 id="why-title">你现在遇到的是哪件事？</h2></div>
+      <div class="adv-grid">
+        <article class="adv-card"><h3><a href="https://meettomorrowai.com/guides/codex-cli-reconnecting-5-5-fix">Codex CLI 一直 Reconnecting 5/5</a></h3><p>网页能打开，终端却一直重连？先对照两边的出口地区，再看启动编辑器的环境里有没有旧的代理配置。</p></article>
+        <article class="adv-card"><h3><a href="https://meettomorrowai.com/guides/chatgpt-account-migration-codex-projects">换号时，Memory 和 Projects 怎么搬？</a></h3><p>用 03 号浏览器搬家工具整理自己的偏好和项目说明。内容在浏览器本地处理，零上传。复制到新账号前，逐行检查一遍。</p></article>
+        <article class="adv-card"><h3><a href="https://meettomorrowai.com/glossary">30 个常见术语</a></h3><p>账单上的 past_due 是什么意思？看到不认识的状态，先查词典，再决定要不要操作。</p></article>
+        <article class="adv-card"><h3><a href="https://meettomorrowai.com/compare">5 篇横评</a></h3><p>在两个方案之间犹豫时，先对照自己每天怎么用、多久会遇到一次额度限制。</p></article>
+      </div>
+    </section>
+    <section class="block" id="steps" aria-labelledby="steps-title">
+      <div class="section-head"><h2 id="steps-title">用自己的账号开通或升级</h2></div>
+      <div class="steps-list">
+        <article class="step-card"><div class="step-head"><span class="step-badge">第 1 步</span><h3>查清当前订阅</h3></div><p>打开<a href="https://meettomorrowai.com/account-check">免费账号体检</a>，确认订阅渠道和账期。已有网页月付订阅时，先看是否能补差升级。</p></article>
+        <article class="step-card"><div class="step-head"><span class="step-badge">第 2 步</span><h3>核对档位和优惠</h3></div><p>从<a href="https://meettomorrowai.com/r/MT01">官方优惠入口 MT01</a>进入，对照目标档位、币种和应付金额。Pro 50x 支持支付宝 / USDT（以结账页当下开放渠道为准）。</p></article>
+        <article class="step-card"><div class="step-head"><span class="step-badge">第 3 步</span><h3>按原单提示继续</h3></div><p>付款后请回到自己的订单页核对进度。若页面仍在确认收款，先查原单，避免重复付款。请勿在聊天或评论区发送登录资料。</p></article>
+        <article class="step-card"><div class="step-head"><span class="step-badge">第 4 步</span><h3>确认结果</h3></div><p>在 ChatGPT 的订阅设置里查看当前档位。想回看进度，可以用<a href="https://meettomorrowai.com/lookup">查单页</a>。对金额或状态有疑问，请从<a href="https://meettomorrowai.com/help">帮助中心</a>联系支持。</p></article>
+      </div>
+    </section>
+    <section class="block" id="faq" aria-labelledby="faq-title">
+      <div class="section-head"><h2 id="faq-title">常见问题</h2></div>
+      <div class="faq-list">
+        <details class="faq-item"><summary>浏览器能用，能说明 Codex 的网络也正常吗？</summary><div class="faq-body">浏览器和终端可能使用不同的代理设置。即使出口地区一致，也只能说明这一次看到的地区相同。</div></details>
+        <details class="faq-item"><summary>搬家工具会把历史对话和文件搬进新号吗？</summary><div class="faq-body">它帮你整理允许带走的文字。项目文件、历史对话和订阅权益不会随这份文字一起转移。</div></details>
+        <details class="faq-item"><summary>Plus 升 Pro 需要补多少？</summary><div class="faq-body">先确认原订阅是否符合升级条件，再看报价里列出的抵扣和应付金额。直接用两档标价相减可能算错。</div></details>
+        <details class="faq-item"><summary>在编辑器里能查到什么？</summary><div class="faq-body">公开查价工具只返回在售档位的参考价。个人升级差额和实际开放的付款方式请在结账时核对。</div></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-brand" href="https://meettomorrowai.com/?ch=gh" rel="noopener">
+        <img src="./assets/brand-mark.svg" alt="" width="22" height="22" />
+        <span>遇见明天 AI</span>
+      </a>
+      <nav class="footer-links" aria-label="页脚链接">
+        <a href="https://meettomorrowai.com/?ch=gh" rel="noopener">官网首页</a>
+        <a href="https://meettomorrowai.com/r/MT01" rel="noopener">优惠入口 MT01</a>
+        <a href="https://meettomorrowai.com/account-check?ch=gh" rel="noopener">免费体检</a>
+        <a href="https://meettomorrowai.com/check?ch=gh" rel="noopener">出口 IP 检测</a>
+        <a href="https://meettomorrowai.com/help?ch=gh" rel="noopener">帮助中心</a>
+        <a href="https://meettomorrowai.com/lookup?ch=gh" rel="noopener">免注册查单</a>
+        <a href="https://meettomorrowai.com/skill?ch=gh" rel="noopener">Skill / MCP</a>
+        <a href="https://meettomorrowai.com/guides?ch=gh" rel="noopener">排障指南</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var themeBtn = document.getElementById('themeToggle');
+      function currentTheme() {
+        var explicit = document.documentElement.getAttribute('data-theme');
+        if (explicit) return explicit;
+        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      function syncLabel() {
+        if (!themeBtn) return;
+        themeBtn.textContent = currentTheme() === 'dark' ? '浅色模式' : '深色模式';
+      }
+      syncLabel();
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var next = currentTheme() === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try { localStorage.setItem('mt-guide-theme', next); } catch (e) {}
+          syncLabel();
+        });
+      }
+
+      var copyBtn = document.getElementById('copyPromo');
+      var codeEl = document.getElementById('promoCode');
+      if (copyBtn && codeEl) {
+        copyBtn.addEventListener('click', function () {
+          var value = codeEl.textContent.trim();
+          var done = function () {
+            copyBtn.textContent = '已复制';
+            copyBtn.classList.add('copied');
+            setTimeout(function () {
+              copyBtn.textContent = '复制';
+              copyBtn.classList.remove('copied');
+            }, 1800);
+          };
+          var failed = function () { copyBtn.textContent = '请手动复制'; };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(value).then(done).catch(failed);
+          } else {
+            var ta = document.createElement('textarea');
+            ta.value = value;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy') ? done() : failed(); } catch (e) { failed(); }
+            document.body.removeChild(ta);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
