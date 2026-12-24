@@ -2,8 +2,21 @@
   <img src="assets/logo.png" alt="遇见明天 AI / Meet Tomorrow AI" width="72">
   <h1>遇见明天 AI / Meet Tomorrow AI</h1>
   <p>ChatGPT Plus / Pro 与 Codex 中文指南</p>
-  <p><a href="https://meettomorrowai.com/r/MT01">官方优惠码 MT01</a> · <a href="https://meettomorrowai.com/check">出口 IP 检测</a> · <a href="https://meettomorrowai.com/account-check">免费账号体检</a> · <a href="https://meettomorrowai.com/skill">Skill / MCP</a> · <a href="https://alicehore91-glitch.github.io/meet-tomorrow-ai-guides/">网页版指南</a></p>
+  <p><a href="https://meettomorrowai.com/r/MT01">官方优惠码 MT01</a> · <a href="https://meettomorrowai.com/check">出口 IP 检测</a> · <a href="https://meettomorrowai.com/account-check">免费账号体检</a> · <a href="https://meettomorrowai.com/skill">Skill / MCP</a> · <a href="https://alicehore91-glitch.github.io/meet-tomorrow-ai-guides/">网页版指南</a> · <a href="https://youtu.be/48QeAryF-6o">39 秒实操视频 (YouTube)</a> · <a href="https://www.youtube.com/@MeetTomorrowAIOfficial">@MeetTomorrowAIOfficial</a></p>
 </div>
+
+## 📺 39 秒官方实操视频演示（YouTube 高清版）
+
+**39 秒看懂：ChatGPT Plus / Pro 原号安全直充全流程** · *39-Second Walkthrough: Safe Direct ChatGPT Plus / Pro Recharge*
+
+0 密码原号直充 · 支付宝 / USDT（以结账页当下开放渠道为准）· 片尾附官方专属优惠码 `MT01`。
+
+<a href="https://youtu.be/48QeAryF-6o" target="_blank" rel="noopener noreferrer">
+  <img src="https://i.ytimg.com/vi/48QeAryF-6o/maxresdefault.jpg" alt="遇见明天 AI / Meet Tomorrow AI — ChatGPT Plus / Pro 原号 3 分钟安全直充全流程（39 秒 YouTube 高清演示）" width="520" />
+</a>
+
+- ▶ **观看 EP01（39 秒高清实操）**：[https://youtu.be/48QeAryF-6o](https://youtu.be/48QeAryF-6o)
+- 🎬 **官方 YouTube 频道**：[@MeetTomorrowAIOfficial](https://www.youtube.com/@MeetTomorrowAIOfficial)
 
 ## [遇见明天 AI](https://meettomorrowai.com/) · [服务状态](https://meettomorrowai.com/status) · [术语表](https://meettomorrowai.com/glossary)
 
