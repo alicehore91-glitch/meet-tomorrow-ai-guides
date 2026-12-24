@@ -1,24 +1,20 @@
 <div align="center">
-  <img src="assets/logo.png" alt="遇见明天 AI / Meet Tomorrow AI" width="72">
-  <h1>遇见明天 AI / Meet Tomorrow AI</h1>
-  <p>ChatGPT Plus / Pro 与 Codex 中文指南</p>
-  <p><a href="https://meettomorrowai.com/r/MT01">官方优惠码 MT01</a> · <a href="https://meettomorrowai.com/check">出口 IP 检测</a> · <a href="https://meettomorrowai.com/account-check">免费账号体检</a> · <a href="https://meettomorrowai.com/skill">Skill / MCP</a> · <a href="https://alicehore91-glitch.github.io/meet-tomorrow-ai-guides/">网页版指南</a> · <a href="https://youtu.be/48QeAryF-6o">39 秒实操视频 (YouTube)</a> · <a href="https://www.youtube.com/@MeetTomorrowAIOfficial">@MeetTomorrowAIOfficial</a></p>
+  <img src="assets/logo.png" alt="遇见明天AI（遇见明天 AI · Meet Tomorrow AI）" width="72">
+  <h1>遇见明天AI（遇见明天 AI · Meet Tomorrow AI）</h1>
+  <p><strong>ChatGPT代充 / GPT代充避坑 · ChatGPT Plus / Pro 原号免密自动直充 · 按剩余天数补差升级与 Codex 中文指南</strong></p>
+  <p><a href="https://meettomorrowai.com/r/MT01">官方优惠入口 MT01（自动激活折后价）</a> · <a href="https://meettomorrowai.com/check">出口 IP 检测</a> · <a href="https://meettomorrowai.com/account-check">免费账号体检</a> · <a href="https://meettomorrowai.com/skill">Skill / MCP</a> · <a href="https://alicehore91-glitch.github.io/meet-tomorrow-ai-guides/">网页版指南</a> · <a href="https://youtu.be/48QeAryF-6o">EP01 39 秒实操视频</a> · <a href="https://youtu.be/gioYPro3MM8">EP05 绑卡避坑</a> · <a href="https://www.youtube.com/@MeetTomorrowAIOfficial">@MeetTomorrowAIOfficial</a></p>
 </div>
 
-## 📺 39 秒官方实操视频演示（YouTube 高清版）
+> **MT01 人民币参考优惠价（通过 `https://meettomorrowai.com/r/MT01` 自动激活）**：Plus **¥138**（原 ¥168）· Pro 5x **¥698**（原 ¥768）· Pro 20x **¥1,388**（原 ¥1,588）· Pro 50x **¥3,488**（原 ¥3,688）。独立第三方服务（非 OpenAI 官方），**最终应付金额以官网结账页实时锁定价为准**，开放支付渠道（支付宝 / USDT BEP20）亦以结账页实时显示为准。
 
-**39 秒看懂：ChatGPT Plus / Pro 原号安全直充全流程** · *39-Second Walkthrough: Safe Direct ChatGPT Plus / Pro Recharge*
+## 📺 官方实操视频演示（EP01 & EP05）
 
-0 密码原号直充 · 支付宝 / USDT（以结账页当下开放渠道为准）· 片尾附官方专属优惠码 `MT01`。
-
-<a href="https://youtu.be/48QeAryF-6o" target="_blank" rel="noopener noreferrer">
-  <img src="https://i.ytimg.com/vi/48QeAryF-6o/maxresdefault.jpg" alt="遇见明天 AI / Meet Tomorrow AI — ChatGPT Plus / Pro 原号 3 分钟安全直充全流程（39 秒 YouTube 高清演示）" width="520" />
-</a>
-
-- ▶ **观看 EP01（39 秒高清实操）**：[https://youtu.be/48QeAryF-6o](https://youtu.be/48QeAryF-6o)
+- ▶ **EP01（39 秒高清实操）**：[ChatGPT Plus / Pro 原号安全直充全流程](https://youtu.be/48QeAryF-6o) — 0 密码原号直充，支持支付宝 / USDT（以结账页实时开放渠道为准），片尾含官方优惠码 `MT01`。
+- ▶ **EP05（绑卡被拒避坑）**：[ChatGPT 绑卡被拒？别再折腾高溢价野卡，3 分钟原号直充](https://youtu.be/gioYPro3MM8) — 拆解海外卡拒付、预付野卡停充与低价兑换卡密风险，单次按月买断不绑个人卡。
 - 🎬 **官方 YouTube 频道**：[@MeetTomorrowAIOfficial](https://www.youtube.com/@MeetTomorrowAIOfficial)
+- 🎟️ **官方优惠入口**：[MT01 · meettomorrowai.com/r/MT01](https://meettomorrowai.com/r/MT01)
 
-## [遇见明天 AI](https://meettomorrowai.com/) · [服务状态](https://meettomorrowai.com/status) · [术语表](https://meettomorrowai.com/glossary)
+## [遇见明天AI](https://meettomorrowai.com/r/MT01) · [服务状态](https://meettomorrowai.com/status) · [术语表](https://meettomorrowai.com/glossary)
 
 美国个人版月价为 Go `$8`、Plus `$20`、Pro 100 (`$100`)、Pro 200 (`$200`)、Pro 500 (`$500`)。Pro 全系由 ChatGPT 和 Codex 共享周额度，无 5 小时滚动窗。当地价格和用量以登录后显示为准。
 
