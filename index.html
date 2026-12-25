@@ -56,7 +56,7 @@
         "ChatGPT Plus 原号免密自动直充",
         "按剩余天数补差升级"
       ],
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-25",
       "inLanguage": "zh-CN",
       "publisher": {
         "@type": "Organization",
@@ -314,20 +314,160 @@
       margin: 0 0 26px;
       position: relative;
     }
-    .calculator-link {
-      display: block;
+    .calculator-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
       margin-bottom: 18px;
-      padding: 12px 16px;
-      border: 1px solid var(--accent-border);
-      border-radius: 14px;
-      background: var(--accent-soft);
+      padding: 16px 20px;
+      border: 1.5px solid var(--accent-border);
+      border-radius: 16px;
+      background:
+        radial-gradient(420px 140px at 100% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 72%),
+        var(--accent-soft);
+      box-shadow: 0 8px 22px rgba(154, 82, 54, 0.1);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      position: relative;
+    }
+    .calculator-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(154, 82, 54, 0.16);
+    }
+    .calculator-card-title {
+      font-size: 16.5px;
+      font-weight: 800;
       color: var(--accent);
-      font-weight: 700;
-      line-height: 1.5;
+      line-height: 1.4;
       text-wrap: balance;
     }
-    .calculator-link span { font-size: 0.9em; font-weight: 600; }
-    .calculator-link:hover { border-color: var(--accent); }
+    .calculator-card-sub {
+      font-size: 13.5px;
+      color: var(--ink);
+      opacity: 0.86;
+      line-height: 1.5;
+    }
+    .calculator-card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .calculator-card-tags span {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--surface);
+      border: 1px solid var(--accent-border);
+    }
+    .hot-guides-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px 18px;
+    }
+    .hot-guides-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .hot-guide-card {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .hot-guide-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .hot-guide-badge {
+      display: inline-flex;
+      align-items: center;
+      height: 22px;
+      padding: 0 8px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+    }
+    .hot-guide-card h3 {
+      font-size: 16.5px;
+      line-height: 1.42;
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+    .hot-guide-card h3 a { color: var(--ink); }
+    .hot-guide-card h3 a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .hot-guide-card > p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13.8px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+    .hot-cmd-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      margin-top: auto;
+    }
+    .hot-cmd-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .hot-cmd-box code {
+      display: block;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--ink);
+      background: var(--surface);
+      padding: 6px 9px;
+      border-radius: 7px;
+      user-select: all;
+      overflow-wrap: anywhere;
+    }
+    .hot-cmd-box .copy-btn {
+      height: 24px;
+      padding: 0 9px;
+      font-size: 11.5px;
+      border-radius: 7px;
+      flex-shrink: 0;
+    }
+    .hot-guide-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .hot-guide-links a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .hot-guide-links a.secondary-link { color: var(--muted); text-decoration: none; }
+    .hot-guide-links a.secondary-link:hover { color: var(--accent); text-decoration: underline; }
     .hero-ctas {
       display: flex;
       flex-wrap: wrap;
@@ -705,11 +845,6 @@
       top: 10px;
       color: #f6d5bc;
     }
-      right: 12px;
-      bottom: 12px;
-      font-family: var(--mono);
-      letter-spacing: 0.03em;
-    }
     .section-head p a {
       color: var(--accent);
       font-weight: 600;
@@ -896,7 +1031,7 @@
 
     @media (max-width: 900px) {
       .topnav { display: none; }
-      .adv-grid { grid-template-columns: 1fr; }
+      .adv-grid, .hot-guides-grid { grid-template-columns: 1fr; }
       .adv-card.wide { grid-column: auto; }
     }
 
@@ -943,10 +1078,11 @@
         <span>遇见明天AI</span>
       </a>
       <nav class="topnav" aria-label="页面导航">
+        <a href="./calculator/">补差计算器</a>
+        <a href="./guides/">13 篇新指南</a>
         <a href="#video">实操视频</a>
         <a href="#why">工具与指南</a>
         <a href="#migration">换号清单</a>
-        <a href="#desktop">桌面续费</a>
         <a href="#steps">开通流程</a>
         <a href="#faq">高频问答</a>
       </nav>
@@ -963,7 +1099,15 @@
         <h1 id="hero-title">遇见明天AI<br /><span class="accent">ChatGPT Plus / Pro 原号免密自动直充</span>与排障指南</h1>
         <p class="hero-lead">覆盖 <strong>ChatGPT代充 / GPT代充</strong> 避坑自查、<strong>原号免密直充</strong>、<strong>按剩余天数补差升级</strong>、10 秒免费账号体检、换号 Memory / Projects 清单与 Codex CLI <code>Reconnecting 5/5</code> 排障。</p>
 
-        <a class="calculator-link" href="./calculator.html">⚡ 10 秒测测你的 ChatGPT 最优档位与升级补差计算器 / <span lang="en">10s ChatGPT Tier &amp; Prorated Upgrade Calculator →</span></a>
+        <a class="calculator-card" href="./calculator/">
+          <span class="calculator-card-title">🧮 免费工具：ChatGPT 四档选型 &amp; 剩余天数净补差计算器 →</span>
+          <span class="calculator-card-sub">3 题 10 秒选准 Plus / Pro 5x / 20x / 50x · 1–29 天按天补差滑块实时算立省 · 纯静态零追踪中英双语</span>
+          <span class="calculator-card-tags">
+            <span>免注册即用</span>
+            <span>1–29 天实时滑块</span>
+            <span>MT01 实时参考价</span>
+          </span>
+        </a>
 
         <div class="hero-ctas">
           <a class="btn btn-primary" href="https://meettomorrowai.com/r/MT01" rel="noopener">打开官方优惠入口 MT01 →</a>
@@ -1006,6 +1150,8 @@
         </div>
 
         <nav class="quick-links" aria-label="官方快捷工具">
+          <a href="./calculator/">档位与补差计算器</a>
+          <a href="./guides/">13 篇新指南索引</a>
           <a href="#video">EP01 &amp; EP05 实操视频</a>
           <a href="https://www.youtube.com/@MeetTomorrowAIOfficial" target="_blank" rel="noopener noreferrer">YouTube 官方频道</a>
           <a href="https://meettomorrowai.com/r/MT01" rel="noopener">官网优惠入口</a>
@@ -1156,16 +1302,154 @@
       </div>
     </section>
 
+    <section class="block" id="hot-guides" aria-labelledby="hot-guides-title">
+      <div class="section-head hot-guides-head">
+        <div>
+          <h2 id="hot-guides-title">最新 13 篇高频中文热搜实战指南导读</h2>
+          <p>同步官网第 21 篇与第 23–34 篇 · 每篇附核心结论速览与一句话复制指令</p>
+        </div>
+        <a class="btn btn-secondary" href="./guides/">打开独立 13 篇实战指南索引页（支持分类筛选）→</a>
+      </div>
+      <div class="hot-guides-grid">
+        <article class="hot-guide-card">
+          <div class="hot-guide-top"><span class="hot-guide-badge">#21</span></div>
+          <h3><a href="https://meettomorrowai.com/guides/chatgpt-downgrade-check-and-recovery" rel="noopener">ChatGPT 降智 / 隐形封号 一句话工具表与 F12 自查</a></h3>
+          <p>别把账号密码或登录态贴给第三方测降智网站；先查模型与周额，实测工具表与联网/代码执行，再在 F12 查 <code>proofofwork.difficulty</code>（仅作辅助线索，不能实锤降级或封号）。</p>
+          <div class="hot-cmd-box">
+            <div class="hot-cmd-row"><span>一句话指令</span><button class="copy-btn" type="button" data-copy="home-cmd-21" aria-live="polite">复制指令</button></div>
+            <code id="home-cmd-21">Summarize your tools in a markdown table with availability.</code>
+          </div>
+          <div class="hot-guide-links"><a href="https://meettomorrowai.com/guides/chatgpt-downgrade-check-and-recovery" rel="noopener">完整指南 →</a><a class="secondary-link" href="https://meettomorrowai.com/r/MT01" rel="noopener">MT01 优惠入口</a></div>
+        </article>
+        <article class="hot-guide-card">
+          <div class="hot-guide-top"><span class="hot-guide-badge">#23</span></div>
+          <h3><a href="https://meettomorrowai.com/guides/chatgpt-plus-pro-5x-20x-50x-1-min-selector" rel="noopener">ChatGPT Plus / Pro 5x / 20x / 50x 四档 1 分钟选型</a></h3>
+          <p>Pro 5x / 20x / 50x 为站内商品名，对应官方 Pro 100 / 200 / 500，取消 5 小时限额共享周池；余量以 <code>Settings → Usage</code> 为准，网页月付可按剩余天数补差。</p>
+          <div class="hot-cmd-box">
+            <div class="hot-cmd-row"><span>一句话指令</span><button class="copy-btn" type="button" data-copy="home-cmd-23" aria-live="polite">复制指令</button></div>
+            <code id="home-cmd-23">按我每周写作、研究和编程量，建议先开 Plus 还是 Pro，并列必查余量项。</code>
+          </div>
+          <div class="hot-guide-links"><a href="https://meettomorrowai.com/guides/chatgpt-plus-pro-5x-20x-50x-1-min-selector" rel="noopener">完整指南 →</a><a class="secondary-link" href="./calculator/">计算器测档</a><a class="secondary-link" href="https://meettomorrowai.com/r/MT01" rel="noopener">MT01 优惠入口</a></div>
+        </article>
+        <article class="hot-guide-card">
+          <div class="hot-guide-top"><span class="hot-guide-badge">#24</span></div>
+          <h3><a href="https://meettomorrowai.com/guides/cursor-antigravity-codex-one-sentence-renewal" rel="noopener">想体验最酷的充值方式：Cursor / AGY / Codex 一句话续费</a></h3>
+          <p>通过官网 <code>/skill</code> 校验安装，仅限本地桌面端；推荐快模型响应更快，逐次确认实时报价，绝不在聊天框贴密码或状态页内容。</p>
+          <div class="hot-cmd-box">
+            <div class="hot-cmd-row"><span>一句话指令</span><button class="copy-btn" type="button" data-copy="home-cmd-24" aria-live="polite">复制指令</button></div>
+            <code id="home-cmd-24">想体验最酷的充值方式：只列本机可用工具和查价步骤，未经确认勿读资料或出码。</code>
+          </div>
+          <div class="hot-guide-links"><a href="https://meettomorrowai.com/guides/cursor-antigravity-codex-one-sentence-renewal" rel="noopener">完整指南 →</a><a class="secondary-link" href="https://meettomorrowai.com/r/MT01" rel="noopener">MT01 优惠入口</a></div>
+        </article>
+        <article class="hot-guide-card">
+          <div class="hot-guide-top"><span class="hot-guide-badge">#25</span></div>
+          <h3><a href="https://meettomorrowai.com/guides/chatgpt-shared-account-risks-switch-own-account" rel="noopener">共享号 / 合租号为什么总丢记录与变笨？切回本人原号避坑清单</a></h3>
+          <p>多人共用登录态易引发掉登、互看聊天与连坐风控；切回本人原号免交密码直充，聊天、Memory 与 Projects 完整保留并享 30 天按条件质保。</p>
+          <div class="hot-cmd-box">
+            <div class="hot-cmd-row"><span>一句话指令</span><button class="copy-btn" type="button" data-copy="home-cmd-25" aria-live="polite">复制指令</button></div>
+            <code id="home-cmd-25">把这些脱敏工作笔记整理成简短交接摘要，去掉邮箱和密码。</code>
+          </div>
+          <div class="hot-guide-links"><a href="https://meettomorrowai.com/guides/chatgpt-shared-account-risks-switch-own-account" rel="noopener">完整指南 →</a><a class="secondary-link" href="https://meettomorrowai.com/r/MT01" rel="noopener">MT01 优惠入口</a></div>
+        </article>
+        <article class="hot-guide-card">
+          <div class="hot-guide-top"><span class="hot-guide-badge">#26</span></div>
+          <h3><a href="https://meettomorrowai.com/guides/google-play-chatgpt-plus-cancel-switch-web" rel="noopener">Google Play（安卓内购）取消订阅并无损切回网页原号直充</a></h3>
+          <p>卸载 App 不会停止扣款；至少提前 24 小时在 Play 商店取消，当期权益照用到截止日，变 Free 后记录全留即可切回网页单次直充。</p>
+          <div class="hot-cmd-box">
+            <div class="hot-cmd-row"><span>一句话指令</span><button class="copy-btn" type="button" data-copy="home-cmd-26" aria-live="polite">复制指令</button></div>
+            <code id="home-cmd-26">我的号走 Google Play 计费，列核账、取消商店订阅与到期测 Free 三步。</code>
+          </div>
+          <div class="hot-guide-links"><a href="https://meettomorrowai.com/guides/google-play-chatgpt-plus-cancel-switch-web" rel="noopener">完整指南 →</a><a class="secondary-link" href="https://meettomorrowai.com/r/MT01" rel="noopener">MT01 优惠入口</a></div>
+        </article>
+        <article class="hot-guide-card">
+          <div class="hot-guide-top"><span class="hot-guide-badge">#27</span></div>
+          <h3><a href="https://meettomorrowai.com/guides/chatgpt-suspicious-activity-login-blocked-fix" rel="noopener">ChatGPT 提示 suspicious activity / 登录受阻 4 步冷却自救</a></h3>
+          <p>立刻停刷重试，按测出口、关扩展换无痕/流量、等待最多约 1 小时再试、仍受阻找官方支持的顺序排查，怀疑异常改强密开 2FA 并全退会话。</p>
+          <div class="hot-cmd-box">
+            <div class="hot-cmd-row"><span>一句话指令</span><button class="copy-btn" type="button" data-copy="home-cmd-27" aria-live="polite">复制指令</button></div>
+            <code id="home-cmd-27">登录提示 suspicious activity（已脱敏），每次只给一步低风险排查，别连刷。</code>
+          </div>
+          <div class="hot-guide-links"><a href="https://meettomorrowai.com/guides/chatgpt-suspicious-activity-login-blocked-fix" rel="noopener">完整指南 →</a><a class="secondary-link" href="https://meettomorrowai.com/r/MT01" rel="noopener">MT01 优惠入口</a></div>
+        </article>
+        <article class="hot-guide-card">
+          <div class="hot-guide-top"><span class="hot-guide-badge">#28</span></div>
+          <h3><a href="https://meettomorrowai.com/guides/opc-one-person-company-chatgpt-pro-workflow" rel="noopener">一人公司（OPC）用 1 个 ChatGPT Pro 主力号串联内容与代码流</a></h3>
+          <p>Pro 共享 ChatGPT 与 Codex 周池且无 5 小时限额，用 Deep Research 调研、Projects/Instant 内容与 Codex 代码三层分工，单号跑通闭环。</p>
+          <div class="hot-cmd-box">
+            <div class="hot-cmd-row"><span>一句话指令</span><button class="copy-btn" type="button" data-copy="home-cmd-28" aria-live="polite">复制指令</button></div>
+            <code id="home-cmd-28">我是一人公司，请为调研、内容和代码各设计一个最小 Projects 结构与固定指令要点。</code>
+          </div>
+          <div class="hot-guide-links"><a href="https://meettomorrowai.com/guides/opc-one-person-company-chatgpt-pro-workflow" rel="noopener">完整指南 →</a><a class="secondary-link" href="https://meettomorrowai.com/r/MT01" rel="noopener">MT01 优惠入口</a></div>
+        </article>
+        <article class="hot-guide-card">
+          <div class="hot-guide-top"><span class="hot-guide-badge">#29</span></div>
+          <h3><a href="https://meettomorrowai.com/guides/chatgpt-account-status-billing-channel-10s-check" rel="noopener">10 秒免费只读体检：一眼查清账号状态与谁在扣费</a></h3>
+          <p>免注册、不要密码，通过官方状态页只读区分 Free、网页月付、Apple/Google 商店内购、年付/组织号与 <code>past_due</code> 逾期五类状态。</p>
+          <div class="hot-cmd-box">
+            <div class="hot-cmd-row"><span>一句话指令</span><button class="copy-btn" type="button" data-copy="home-cmd-29" aria-live="polite">复制指令</button></div>
+            <code id="home-cmd-29">我的脱敏订阅标签是「填标签」，用两句话说明能否直充以及先查哪项。</code>
+          </div>
+          <div class="hot-guide-links"><a href="https://meettomorrowai.com/guides/chatgpt-account-status-billing-channel-10s-check" rel="noopener">完整指南 →</a><a class="secondary-link" href="https://meettomorrowai.com/r/MT01" rel="noopener">MT01 优惠入口</a></div>
+        </article>
+        <article class="hot-guide-card">
+          <div class="hot-guide-top"><span class="hot-guide-badge">#30</span></div>
+          <h3><a href="https://meettomorrowai.com/guides/chatgpt-deep-research-reasoning-upgrade-pro" rel="noopener">Deep Research 与深度推理额度不够？按剩余天数补差升 Pro</a></h3>
+          <p>偶发触顶日常改用 Instant；高频刚需可将符合条件的网页月付按剩余天数抵扣补差直升 Pro 5x / 20x / 50x，内购/年付/组织号须先回原渠道处理。</p>
+          <div class="hot-cmd-box">
+            <div class="hot-cmd-row"><span>一句话指令</span><button class="copy-btn" type="button" data-copy="home-cmd-30" aria-live="polite">复制指令</button></div>
+            <code id="home-cmd-30">深度研究额度告急，离重置还有「填天数」，评估等重置还是补差升 Pro。</code>
+          </div>
+          <div class="hot-guide-links"><a href="https://meettomorrowai.com/guides/chatgpt-deep-research-reasoning-upgrade-pro" rel="noopener">完整指南 →</a><a class="secondary-link" href="./calculator/">算补差额</a><a class="secondary-link" href="https://meettomorrowai.com/r/MT01" rel="noopener">MT01 优惠入口</a></div>
+        </article>
+        <article class="hot-guide-card">
+          <div class="hot-guide-top"><span class="hot-guide-badge">#31</span></div>
+          <h3><a href="https://meettomorrowai.com/guides/overseas-prepaid-card-chatgpt-decline-direct-topup" rel="noopener">海外预付卡 / 野卡为何总被拒？免办卡原号直充原理解析</a></h3>
+          <p>拒付常由 AVS、地区、3DS、周期扣款与共享卡段触发；免办卡单次直充按公开规则执行（平台失败核实零扣款 0 费全退，30 天正常掉订阅按剩余天数比例退）。</p>
+          <div class="hot-cmd-box">
+            <div class="hot-cmd-row"><span>一句话指令</span><button class="copy-btn" type="button" data-copy="home-cmd-31" aria-live="polite">复制指令</button></div>
+            <code id="home-cmd-31">想用海外预付卡付 ChatGPT（无卡号），只从 AVS、3DS、周期扣款和地区评估风险。</code>
+          </div>
+          <div class="hot-guide-links"><a href="https://meettomorrowai.com/guides/overseas-prepaid-card-chatgpt-decline-direct-topup" rel="noopener">完整指南 →</a><a class="secondary-link" href="https://meettomorrowai.com/r/MT01" rel="noopener">MT01 优惠入口</a></div>
+        </article>
+        <article class="hot-guide-card">
+          <div class="hot-guide-top"><span class="hot-guide-badge">#32</span></div>
+          <h3><a href="https://meettomorrowai.com/guides/chatgpt-projects-custom-gpts-renewal-data-truth" rel="noopener">Projects 与自定义 GPTs 换月断订会丢吗？2026 原号续费数据真相</a></h3>
+          <p>短暂回 Free 保留同一 OpenAI 账号聊天、Memory 与 Projects；OpenAI 已于 2026 年 12 月 11 日在个人档停用旧自定义 GPTs，转向 Projects 与 Plugins。</p>
+          <div class="hot-cmd-box">
+            <div class="hot-cmd-row"><span>一句话指令</span><button class="copy-btn" type="button" data-copy="home-cmd-32" aria-live="polite">复制指令</button></div>
+            <code id="home-cmd-32">把我的旧提示词笔记改成 ChatGPT Projects 固定指令清单，保留输入输出标准。</code>
+          </div>
+          <div class="hot-guide-links"><a href="https://meettomorrowai.com/guides/chatgpt-projects-custom-gpts-renewal-data-truth" rel="noopener">完整指南 →</a><a class="secondary-link" href="https://meettomorrowai.com/r/MT01" rel="noopener">MT01 优惠入口</a></div>
+        </article>
+        <article class="hot-guide-card">
+          <div class="hot-guide-top"><span class="hot-guide-badge">#33</span></div>
+          <h3><a href="https://meettomorrowai.com/guides/alipay-vs-usdt-bep20-chatgpt-payment-comparison" rel="noopener">支付宝 vs USDT（BEP20）充 ChatGPT：到账、锁价与退单对照</a></h3>
+          <p>Plus 与 Pro 全档均支持双渠道单次锁价（以结账页实时开放为准）；USDT 仅限 BNB Smart Chain (BEP20)，未列该链立刻停转，退款须核验本人 BSC 地址。</p>
+          <div class="hot-cmd-box">
+            <div class="hot-cmd-row"><span>一句话指令</span><button class="copy-btn" type="button" data-copy="home-cmd-33" aria-live="polite">复制指令</button></div>
+            <code id="home-cmd-33">用示例数字演示核对 USDT BEP20 链名、手续费与净到账，不对就停。</code>
+          </div>
+          <div class="hot-guide-links"><a href="https://meettomorrowai.com/guides/alipay-vs-usdt-bep20-chatgpt-payment-comparison" rel="noopener">完整指南 →</a><a class="secondary-link" href="https://meettomorrowai.com/r/MT01" rel="noopener">MT01 优惠入口</a></div>
+        </article>
+        <article class="hot-guide-card">
+          <div class="hot-guide-top"><span class="hot-guide-badge">#34</span></div>
+          <h3><a href="https://meettomorrowai.com/guides/chatgpt-expiry-calendar-reminder-apple-windows-google" rel="noopener">ChatGPT 单月到期日历提醒：一键加入 Apple / Windows / Google 日历</a></h3>
+          <p>成功页自带通用 <code>.ics</code> 与 Google 日历按钮，提醒落在到期当天且不含邮箱或订单号，点回对应入口测 Free 即可约 3 分钟原号续上。</p>
+          <div class="hot-cmd-box">
+            <div class="hot-cmd-row"><span>一句话指令</span><button class="copy-btn" type="button" data-copy="home-cmd-34" aria-live="polite">复制指令</button></div>
+            <code id="home-cmd-34">我的单月订阅在「填日期」到期，写一条不含隐私的日历备注：先测 Free 再原号续。</code>
+          </div>
+          <div class="hot-guide-links"><a href="https://meettomorrowai.com/guides/chatgpt-expiry-calendar-reminder-apple-windows-google" rel="noopener">完整指南 →</a><a class="secondary-link" href="https://meettomorrowai.com/r/MT01" rel="noopener">MT01 优惠入口</a></div>
+        </article>
+      </div>
+    </section>
+
     <section class="block" id="why" aria-labelledby="why-title">
-      <div class="section-head"><h2 id="why-title">你现在遇到的是哪件事？</h2></div>
+      <div class="section-head"><h2 id="why-title">更多高频排障与选档参考</h2></div>
       <div class="adv-grid">
         <article class="adv-card">
           <h3><a href="https://meettomorrowai.com/guides/codex-cli-reconnecting-5-5-fix">Codex CLI 一直 Reconnecting 5/5</a></h3>
           <p>同一条报错含 429 或 usage limit 时，先核对用量与限流。仅终端断流时，检查代理、WebSocket 和旧中转配置。</p>
-        </article>
-        <article class="adv-card">
-          <h3><a href="https://meettomorrowai.com/guides/chatgpt-downgrade-check-and-recovery">ChatGPT 回答质量突然下降</a></h3>
-          <p>先用同一问题对照模型、上下文和工具设置，再看服务状态。单凭回复慢或出口地区无法判断。</p>
         </article>
         <article class="adv-card">
           <h3><a href="https://meettomorrowai.com/guides/chatgpt-plus-upgrade-pro-prorated">从 Plus 升 Pro 要补多少钱？</a></h3>
@@ -1263,8 +1547,10 @@ codex login</pre></li>
         <img src="./assets/brand-mark.svg" alt="" width="22" height="22" />
         <span>遇见明天AI（遇见明天 AI）</span>
       </a>
-      <span class="updated">更新于 <time datetime="2026-12-24">2026-12-24</time></span>
+      <span class="updated">更新于 <time datetime="2026-12-25">2026-12-25</time></span>
       <nav class="footer-links" aria-label="页脚链接">
+        <a href="./calculator/">档位补差计算器</a>
+        <a href="./guides/">13 篇新指南</a>
         <a href="https://youtu.be/48QeAryF-6o" target="_blank" rel="noopener noreferrer">EP01 39 秒演示</a>
         <a href="https://youtu.be/gioYPro3MM8" target="_blank" rel="noopener noreferrer">EP05 绑卡避坑</a>
         <a href="https://www.youtube.com/@MeetTomorrowAIOfficial" target="_blank" rel="noopener noreferrer">YouTube 频道</a>
