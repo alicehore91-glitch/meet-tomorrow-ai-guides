@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-lang="zh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>遇见明天AI · ChatGPT 最优档位与补差计算器</title>
+<meta name="description" content="3 题 10 秒测出 ChatGPT Plus / Pro 5x / Pro 20x / Pro 50x 最优档位，实时滑块估算按天补差能省多少钱。零追踪纯静态小工具。" />
+<style>
+  :root {
+    --bg: #f6f5f2;
+    --bg-elev: rgba(255, 254, 250, 0.84);
+    --surface: #fffefa;
+    --surface-soft: #efede9;
+    --ink: #1d1c1f;
+    --ink-sub: #4f4b50;
+    --muted: #767174;
+    --line: #dfdbd5;
+    --line-strong: #c9c3ba;
+    --accent: #82503a;
+    --accent-hover: #6d412d;
+    --accent-soft: #f3e8e0;
+    --accent-border: #d7b29c;
+    --ok: #1f7a56;
+    --ok-soft: #e6f4ed;
+    --warn: #b84a39;
+    --warn-soft: #fbece9;
+    --shadow-sm: 0 1px 2px rgba(25, 23, 28, 0.04), 0 6px 18px rgba(25, 23, 28, 0.04);
+    --shadow-lg: 0 14px 40px rgba(25, 23, 28, 0.08);
+    --radius-xl: 24px;
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    --sans: "Inter", "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  :root[data-theme="dark"] {
+    --bg: #111113;
+    --bg-elev: rgba(24, 23, 27, 0.82);
+    --surface: #1b1a1e;
+    --surface-soft: #252329;
+    --ink: #f6f1ea;
+    --ink-sub: #cbc3bb;
+    --muted: #928b86;
+    --line: #322f35;
+    --line-strong: #464148;
+    --accent: #e5b28e;
+    --accent-hover: #efc5a6;
+    --accent-soft: rgba(229, 178, 142, 0.14);
+    --accent-border: rgba(229, 178, 142, 0.38);
+    --ok: #68cfa1;
+    --ok-soft: rgba(104, 207, 161, 0.13);
+    --warn: #f08978;
+    --warn-soft: rgba(240, 137, 120, 0.13);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+    --shadow-lg: 0 18px 46px rgba(0, 0, 0, 0.42);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+      radial-gradient(ellipse 80% 420px at 50% -120px, var(--accent-soft), transparent 72%),
+      var(--bg);
+    line-height: 1.5;
+    transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+  }
+  button, a, input { font: inherit; color: inherit; }
+  button { cursor: pointer; background: none; border: none; }
+  a { text-decoration: none; }
+
+  /* 顶部毛玻璃导航栏 */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 750;
+    font-size: 15px;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-sm);
+  }
+  .brand-mark svg { width: 100%; height: 100%; display: block; }
+  .brand-en { font-size: 11px; color: var(--muted); font-weight: 500; margin-left: 2px; }
+  .nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .seg-pill {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+  }
+  .seg-pill button {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    color: var(--muted);
+    transition: all 0.2s var(--ease);
+    white-space: nowrap;
+  }
+  .seg-pill button[aria-pressed="true"] {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  }
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    display: grid;
+    place-items: center;
+    color: var(--ink-sub);
+    transition: transform 0.2s var(--ease), border-color 0.2s;
+  }
+  .icon-btn:hover { border-color: var(--accent-border); transform: translateY(-1px); }
+
+  /* 主容器 */
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 38px 20px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  /* Hero */
+  .hero {
+    text-align: center;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    padding: 5px 13px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+  .eyebrow-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .hero h1 {
+    font-size: clamp(30px, 5vw, 52px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.12;
+  }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p {
+    margin-top: 14px;
+    font-size: clamp(14.5px, 1.8vw, 17px);
+    color: var(--ink-sub);
+    line-height: 1.6;
+  }
+
+  /* 4 档全览条 */
+  .tier-bar {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .tier-tile {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 15px 16px;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: transform 0.22s var(--ease), border-color 0.22s, box-shadow 0.22s;
+    position: relative;
+  }
+  .tier-tile:hover { transform: translateY(-2px); border-color: var(--line-strong); }
+  .tier-tile.active {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent), var(--shadow-lg);
+  }
+  .tt-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .tt-name { font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; }
+  .tt-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .tier-tile.active .tt-badge {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .tt-price {
+    margin-top: 8px;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .tt-orig {
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: line-through;
+    margin-left: 5px;
+    font-weight: 500;
+  }
+  .tt-save {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ok);
+    background: var(--ok-soft);
+    padding: 1px 7px;
+    border-radius: 6px;
+  }
+  .tt-fit {
+    margin-top: 7px;
+    font-size: 12px;
+    color: var(--ink-sub);
+    line-height: 1.4;
+  }
+
+  /* 卡片通用 */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    padding: 26px;
+    box-shadow: var(--shadow-sm);
+    min-width: 0;
+  }
+  .panel-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .step-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .panel h2 {
+    font-size: clamp(20px, 2.4vw, 25px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .panel-desc {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* 双栏布局（桌面） */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  /* 3 题测档 */
+  .quiz-questions { display: flex; flex-direction: column; gap: 18px; }
+  .q-block { display: flex; flex-direction: column; gap: 9px; }
+  .q-label {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .q-num {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 11.5px; font-weight: 800;
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .q-opts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .opt-btn {
+    text-align: left;
+    padding: 11px 13px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    transition: all 0.18s var(--ease);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .opt-btn:hover { border-color: var(--line-strong); }
+  .opt-btn[aria-pressed="true"] {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  .opt-t { font-size: 13.2px; font-weight: 700; color: var(--ink); }
+  .opt-d { font-size: 11.5px; color: var(--muted); }
+
+  /* 推荐结果卡 */
+  .result-card {
+    background: linear-gradient(155deg, var(--accent-soft), var(--surface-soft));
+    border: 1px solid var(--accent-border);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .res-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--surface);
+    border: 1px solid var(--accent-border);
+    padding: 4px 10px;
+    border-radius: 999px;
+    width: max-content;
+  }
+  .res-name {
+    font-size: 34px;
+    font-weight: 850;
+    letter-spacing: -0.04em;
+    line-height: 1.08;
+    margin-top: 8px;
+  }
+  .res-price-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .res-price {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -0.03em;
+  }
+  .res-orig {
+    font-size: 14px;
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+  .res-save {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ok);
+    background: var(--ok-soft);
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .res-reason {
+    font-size: 13.2px;
+    color: var(--ink-sub);
+    line-height: 1.55;
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .res-footnote {
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .budget-warn {
+    font-size: 12px;
+    line-height: 1.5;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: var(--warn-soft);
+    border: 1px solid rgba(184, 74, 57, 0.28);
+    color: var(--warn);
+    font-weight: 600;
+  }
+  .budget-warn[hidden] { display: none; }
+
+  /* 补差计算器 */
+  .prorate-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .ctrl-row { display: flex; flex-direction: column; gap: 8px; }
+  .ctrl-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .tier-pick-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .pick-btn {
+    padding: 10px 8px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    transition: all 0.18s var(--ease);
+  }
+  .pick-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+  .pick-btn[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: transparent;
+  }
+  :root[data-theme="dark"] .pick-btn[aria-pressed="true"] { color: #17120c; }
+  .days-big {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    outline: none;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid var(--surface);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+    cursor: pointer;
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid var(--surface);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+    cursor: pointer;
+  }
+  .quick-days {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .qd-btn {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--ink-sub);
+  }
+  .qd-btn:hover, .qd-btn.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  /* 补差结果看板 */
+  .prorate-output {
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .kpi-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 13px 14px;
+  }
+  .kpi-box.full { grid-column: 1 / -1; border-color: var(--accent-border); }
+  .kpi-k { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+  .kpi-v {
+    margin-top: 3px;
+    font-size: 24px;
+    font-weight: 850;
+    letter-spacing: -0.03em;
+  }
+  .kpi-box.full .kpi-v { font-size: 32px; color: var(--accent); }
+  .kpi-v.ok { color: var(--ok); }
+  .kpi-v.bad { color: var(--warn); text-decoration: line-through; font-size: 21px; }
+  .compare-bars { display: flex; flex-direction: column; gap: 10px; }
+  .cb-row { display: flex; flex-direction: column; gap: 4px; }
+  .cb-meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 650; color: var(--ink-sub); }
+  .cb-track {
+    height: 10px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .cb-fill { height: 100%; border-radius: 999px; transition: width 0.35s var(--ease); }
+
+  /* 终端命令盒 + CTA */
+  .cta-panel {
+    background: linear-gradient(145deg, #1b1a1e, #241f1c);
+    color: #f6f0e8;
+    border: 1px solid rgba(229, 178, 142, 0.28);
+    border-radius: var(--radius-xl);
+    padding: 28px;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .cta-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .cta-panel h2 {
+    font-size: clamp(22px, 2.8vw, 29px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #faf5ee;
+  }
+  .cta-panel h2 em { font-style: normal; color: #e8bc96; }
+  .cta-sub {
+    margin-top: 6px;
+    font-size: 14px;
+    color: #c9bfb5;
+    max-width: 650px;
+  }
+  .os-tabs {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    flex-shrink: 0;
+  }
+  .os-tabs button {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    color: #c7bdb2;
+    white-space: nowrap;
+  }
+  .os-tabs button[aria-pressed="true"] {
+    background: #e8bc96;
+    color: #19130e;
+  }
+  .terminal-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #0f0e11;
+    border: 1px solid rgba(229, 178, 142, 0.28);
+    border-radius: var(--radius-md);
+    padding: 13px 14px 13px 16px;
+    min-width: 0;
+  }
+  .terminal-cmd {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: #f6e7d4;
+    overflow-x: auto;
+    white-space: nowrap;
+    min-width: 0;
+    flex: 1;
+  }
+  .terminal-cmd::-webkit-scrollbar { height: 4px; }
+  .copy-btn {
+    padding: 8px 14px;
+    border-radius: 9px;
+    background: rgba(232, 188, 150, 0.16);
+    border: 1px solid rgba(232, 188, 150, 0.42);
+    color: #f6e7d4;
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: all 0.18s var(--ease);
+  }
+  .copy-btn:hover { background: rgba(232, 188, 150, 0.28); }
+  .copy-btn.copied { background: #2c7a57; border-color: #68cfa1; color: #ffffff; }
+  .cta-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 26px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ecc29e, #d79c73);
+    color: #19130e;
+    font-size: 15px;
+    font-weight: 800;
+    box-shadow: 0 8px 24px rgba(215, 156, 115, 0.30);
+    transition: transform 0.2s var(--ease), box-shadow 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(215, 156, 115, 0.40); }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 20px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    color: #f1e8dd;
+    font-size: 13.5px;
+    font-weight: 650;
+    transition: background 0.2s;
+  }
+  .btn-ghost:hover { background: rgba(255, 255, 255, 0.08); }
+  .cta-note {
+    font-size: 12px;
+    color: #a99e94;
+    line-height: 1.5;
+  }
+
+  /* 页脚 */
+  footer {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px 38px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+  }
+
+  /* 移动端响应式 */
+  @media (max-width: 900px) {
+    .tier-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .topbar-inner { padding: 0 14px; height: 58px; }
+    .brand-en { display: none; }
+    .wrap { padding: 24px 14px 44px; gap: 20px; }
+    .panel, .cta-panel { padding: 18px 16px; border-radius: 20px; }
+    .tier-bar { gap: 8px; }
+    .tier-tile { padding: 12px; }
+    .tt-price { font-size: 20px; }
+    .q-opts { grid-template-columns: 1fr; }
+    .kpi-grid { grid-template-columns: 1fr 1fr; }
+    .kpi-v { font-size: 20px; }
+    .kpi-box.full .kpi-v { font-size: 28px; }
+    .terminal-box { flex-direction: column; align-items: stretch; }
+    .terminal-cmd { white-space: pre-wrap; word-break: break-all; font-size: 12px; line-height: 1.5; }
+    .copy-btn { width: 100%; }
+    .btn-primary, .btn-ghost { width: 100%; }
+    .cta-actions { flex-direction: column; align-items: stretch; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://meettomorrowai.com/r/MT01" target="_blank" rel="noopener noreferrer">
+        <span class="brand-mark" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+            <rect width="48" height="48" rx="11" fill="#262529"/>
+            <path d="M10 34V15l10 10 10-10v19m0-19h8" fill="none" stroke="#faf5ef" stroke-width="3.5" stroke-linecap="square" stroke-linejoin="round"/>
+            <path d="M34 15h4" stroke="#d7a185" stroke-width="3.5" stroke-linecap="square"/>
+          </svg>
+        </span>
+        <span data-i18n="brand">遇见明天AI</span>
+        <span class="brand-en" data-i18n="brandEn">Meet Tomorrow AI</span>
+      </a>
+      <div class="nav-controls">
+        <div class="seg-pill" role="group" aria-label="Language">
+          <button type="button" id="lang-zh" aria-pressed="true">中文</button>
+          <button type="button" id="lang-en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle theme" title="切换浅色 / 暗黑">
+          <span id="theme-icon" aria-hidden="true">☾</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="eyebrow">零追踪纯静态 · 优惠码 MT01 实时参考价</span></div>
+      <h1 data-i18n-html="heroTitle">10 秒测出你的<em>最优档位</em><br/>算清按天补差能省多少</h1>
+      <p data-i18n="heroSub">不用盲买顶配，也不用担心 Plus 买小了浪费钱。选 3 道题看推荐档位，拖动滑块实时估算升级抵扣。</p>
+    </section>
+
+    <section aria-label="Four Tiers Overview">
+      <div class="tier-bar" id="tier-bar"></div>
+      <p style="text-align:center;font-size:12px;color:var(--muted);margin-top:10px;" data-i18n="priceDisclaimer">以官网结账页实时锁定报价为准 · 四档均为 MT01 折后人民币参考价</p>
+    </section>
+
+    <!-- 模块 1：3 题 10 秒测档 -->
+    <section class="panel" aria-labelledby="quiz-heading">
+      <div class="panel-head">
+        <div>
+          <span class="step-tag" data-i18n="step1Tag">Step 01 · Smart Tier Picker</span>
+          <h2 id="quiz-heading" data-i18n="step1Title">3 题 10 秒测出你该开哪一档</h2>
+          <p class="panel-desc" data-i18n="step1Desc">按真实使用强度匹配，覆盖全部 4 档（Plus / Pro 5x / Pro 20x / Pro 50x）。</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="quiz-questions" id="quiz-questions"></div>
+        <aside class="result-card" aria-live="polite">
+          <div>
+            <span class="res-pill">★ <span data-i18n="recPill">推荐匹配档位</span></span>
+            <div class="res-name" id="rec-name">Pro 5x</div>
+            <div class="res-price-row">
+              <span class="res-price" id="rec-price">¥698.00</span>
+              <span class="res-orig" id="rec-orig">¥768</span>
+              <span class="res-save" id="rec-save">省 ¥70</span>
+            </div>
+          </div>
+          <div class="res-reason" id="rec-reason"></div>
+          <div class="budget-warn" id="rec-budget-note" hidden></div>
+          <div>
+            <a class="btn-primary" style="width:100%;" id="rec-cta" href="https://meettomorrowai.com/r/MT01" target="_blank" rel="noopener noreferrer" data-i18n="recCta">用 MT01 查该档实时锁定价 →</a>
+            <p class="res-footnote" style="margin-top:9px;" data-i18n="recFootnote">拿不准建议先选低一档：网页月付个人账号中途随时可按剩余天数补差升级。以官网结账页实时锁定报价为准。</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 模块 2：实时补差估算滑块 -->
+    <section class="panel" aria-labelledby="prorate-heading">
+      <div class="panel-head">
+        <div>
+          <span class="step-tag" data-i18n="step2Tag">Step 02 · Prorated Upgrade Estimator</span>
+          <h2 id="prorate-heading" data-i18n="step2Title">升级补差估算滑块：看剩余天数抵多少钱</h2>
+          <p class="panel-desc" data-i18n="step2Desc">仅适用于网页端个人月付会员；Apple / Google 内购与年付暂不支持原号折算。</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="prorate-controls">
+          <div class="ctrl-row">
+            <div class="ctrl-label"><span data-i18n="curTierLabel">当前月付档位</span></div>
+            <div class="tier-pick-row" id="cur-tier-btns"></div>
+          </div>
+          <div class="ctrl-row">
+            <div class="ctrl-label"><span data-i18n="tgtTierLabel">想升级的目标档位</span></div>
+            <div class="tier-pick-row" id="tgt-tier-btns"></div>
+          </div>
+          <div class="ctrl-row">
+            <div class="ctrl-label">
+              <span data-i18n="daysLeftLabel">当前周期剩余天数</span>
+              <span class="days-big"><span id="days-val">25</span> <span data-i18n="daysUnit">天</span></span>
+            </div>
+            <input type="range" id="days-slider" min="1" max="29" value="25" aria-label="Remaining days" />
+            <div class="quick-days" id="quick-days"></div>
+          </div>
+        </div>
+
+        <div class="prorate-output" aria-live="polite">
+          <div class="kpi-grid">
+            <div class="kpi-box full">
+              <div class="kpi-k" data-i18n="kpiPay">保留原号净补差（今日新增估算）</div>
+              <div class="kpi-v" id="out-diff">≈ ¥583.00</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-k" data-i18n="kpiCredit">剩余天数抵扣（按整元估算）</div>
+              <div class="kpi-v ok" id="out-credit">− ¥115.00</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-k" data-i18n="kpiSave">相比今日重买立省</div>
+              <div class="kpi-v ok" id="out-save">≈ ¥115.00</div>
+            </div>
+          </div>
+          <div class="compare-bars">
+            <div class="cb-row">
+              <div class="cb-meta"><span data-i18n="barWaste">作废重买今日需付</span><span id="bar-waste-val">¥698.00</span></div>
+              <div class="cb-track"><div class="cb-fill" id="bar-waste" style="width:100%;background:var(--warn);"></div></div>
+            </div>
+            <div class="cb-row">
+              <div class="cb-meta"><span data-i18n="barSmart">保留原号净补差（新开 30 天）</span><span id="bar-smart-val">≈ ¥583.00</span></div>
+              <div class="cb-track"><div class="cb-fill" id="bar-smart" style="width:83.5%;background:var(--ok);"></div></div>
+            </div>
+          </div>
+          <p class="res-footnote" data-i18n="prorateNote">按 30 天线性折算取整元估算；仅供参考，实际应付差价以官网实时检测锁价为准。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模块 3：最酷充值方式 + 一键复制 + 直达 r/MT01 -->
+    <section class="cta-panel" aria-labelledby="cool-heading">
+      <div class="cta-top">
+        <div>
+          <span class="step-tag" style="color:#e8bc96;" data-i18n="step3Tag">Step 03 · Native Picker Skill &amp; Direct Link</span>
+          <h2 id="cool-heading" data-i18n-html="step3Title"><em>想体验最酷的充值方式</em>？一句话直接搞定</h2>
+          <p class="cta-sub" data-i18n="step3Desc">装入 Codex / Antigravity / Cursor / Claude Code，不限职业，开口弹出原生点选卡片，先 10 秒免费体检再锁价出码，账号检测信息绝不进聊天框。</p>
+        </div>
+        <div class="os-tabs" role="group" aria-label="OS shell">
+          <button type="button" id="os-sh" aria-pressed="true">macOS / Linux</button>
+          <button type="button" id="os-ps" aria-pressed="false">Windows</button>
+        </div>
+      </div>
+
+      <div class="terminal-box">
+        <code class="terminal-cmd" id="install-cmd">curl -fsSL https://meettomorrowai.com/skill/install.sh | bash</code>
+        <button type="button" class="copy-btn" id="copy-cmd-btn" data-i18n="copyBtn">复制命令</button>
+      </div>
+
+      <div class="cta-actions">
+        <a class="btn-primary" href="https://meettomorrowai.com/r/MT01" target="_blank" rel="noopener noreferrer" data-i18n="mainCta">自动激活 MT01 优惠 · 前往官网直充 →</a>
+        <a class="btn-ghost" href="https://meettomorrowai.com/account-check" target="_blank" rel="noopener noreferrer" data-i18n="checkCta">先做 10 秒免费账号体检</a>
+      </div>
+      <p class="cta-note" data-i18n="ctaNote">0 密码不登号 · 官方脚本 SHA-256 强校验 · 平台原因开通失败且零扣款 0 手续费全额退 · 以官网结账页实时锁定报价为准。</p>
+    </section>
+  </main>
+
+  <footer>
+    <span data-i18n="footLeft">遇见明天AI（Meet Tomorrow AI）· 纯静态零追踪小工具</span>
+    <span data-i18n="footRight">优惠码 MT01 · Plus ¥138 / 5x ¥698 / 20x ¥1,388 / 50x ¥3,488（参考）</span>
+  </footer>
+
+<script>
+(() => {
+  const TIERS = [
+    { id: 'plus', name: 'Plus', price: 138, orig: 168, save: 30, badgeZh: '入门主力', badgeEn: 'Everyday', fitZh: '日常写作 · 办公问答 · 轻度代码', fitEn: 'Writing, Q&A, light coding' },
+    { id: 'pro-5x', name: 'Pro 5x', price: 698, orig: 768, save: 70, badgeZh: '高频进阶', badgeEn: 'Daily Pro', fitZh: '高频推理 · Codex 日常连续开发', fitEn: 'Heavy reasoning & daily Codex' },
+    { id: 'pro-20x', name: 'Pro 20x', price: 1388, orig: 1588, save: 200, badgeZh: '重度主力', badgeEn: 'Power User', fitZh: '多项目并发 · 长推理与代理工作流', fitEn: 'Multi-project & agent workflows' },
+    { id: 'pro-50x', name: 'Pro 50x', price: 3488, orig: 3688, save: 200, badgeZh: '满血旗舰', badgeEn: 'Max Output', fitZh: '极客团队 · 全天候高并发顶配算力', fitEn: 'All-day high concurrency & teams' },
+  ];
+
+  const I18N = {
+    zh: {
+      brand: '遇见明天AI',
+      brandEn: 'Meet Tomorrow AI',
+      eyebrow: '零追踪纯静态 · 优惠码 MT01 实时参考价',
+      heroTitle: '10 秒测出你的<em>最优档位</em><br/>算清按天补差能省多少',
+      heroSub: '不用盲买顶配，也不用担心 Plus 买小了浪费钱。选 3 道题看推荐档位，拖动滑块实时估算升级抵扣。',
+      priceDisclaimer: '以官网结账页实时锁定报价为准 · 四档均为 MT01 折后人民币参考价',
+      step1Tag: '第 1 步 · 3 题智能测档',
+      step1Title: '3 题 10 秒测出你该开哪一档',
+      step1Desc: '按真实使用强度匹配，覆盖全部 4 档（Plus / Pro 5x / Pro 20x / Pro 50x）。',
+      recPill: '推荐匹配档位',
+      recCta: '用 MT01 查该档实时锁定价 →',
+      recFootnote: '拿不准建议先选低一档：网页月付个人账号中途随时可按剩余天数补差升级。以官网结账页实时锁定报价为准。',
+      step2Tag: '第 2 步 · 实时补差估算',
+      step2Title: '升级补差估算滑块：看剩余天数抵多少钱',
+      step2Desc: '仅适用于网页端个人月付会员；Apple / Google 内购与年付暂不支持原号折算。',
+      curTierLabel: '当前月付档位',
+      tgtTierLabel: '想升级的目标档位',
+      daysLeftLabel: '当前周期剩余天数',
+      daysUnit: '天',
+      kpiPay: '保留原号净补差（今日新增估算）',
+      kpiCredit: '剩余天数抵扣（按整元估算）',
+      kpiSave: '相比今日重买立省',
+      barWaste: '作废重买今日需付',
+      barSmart: '保留原号净补差（新开 30 天）',
+      prorateNote: '按 30 天线性折算取整元估算；仅供参考，实际应付差价以官网实时检测锁价为准。',
+      step3Tag: '第 3 步 · Skill 一句话直充',
+      step3Title: '<em>想体验最酷的充值方式</em>？一句话直接搞定',
+      step3Desc: '装入 Codex / Antigravity / Cursor / Claude Code，不限职业，开口弹出原生点选卡片，先 10 秒免费体检再锁价出码，账号检测信息绝不进聊天框。',
+      copyBtn: '复制命令',
+      copiedBtn: '已复制 ✓',
+      mainCta: '自动激活 MT01 优惠 · 前往官网直充 →',
+      checkCta: '先做 10 秒免费账号体检',
+      ctaNote: '0 密码不登号 · 官方脚本 SHA-256 强校验 · 平台原因开通失败且零扣款 0 手续费全额退 · 以官网结账页实时锁定报价为准。',
+      footLeft: '遇见明天AI（Meet Tomorrow AI）· 纯静态零追踪小工具',
+      footRight: '优惠码 MT01 · Plus ¥138 / 5x ¥698 / 20x ¥1,388 / 50x ¥3,488（参考）',
+      savePrefix: '省 ¥',
+      origPrefix: '原价 ¥',
+      dayPrefix: '剩 ',
+      daySuffix: ' 天',
+    },
+    en: {
+      brand: 'Meet Tomorrow AI',
+      brandEn: '遇见明天AI',
+      eyebrow: 'Zero-Tracker Static Tool · MT01 CNY Reference Prices',
+      heroTitle: 'Find Your <em>Best Tier</em> in 10s<br/>&amp; Estimate Prorated Savings',
+      heroSub: 'Stop overpaying or burning through limits mid-week. Answer 3 quick questions, then slide remaining days to estimate your prorated upgrade.',
+      priceDisclaimer: 'Subject to live locked quote at checkout on the official site · MT01 reference prices in CNY',
+      step1Tag: 'Step 01 · Smart Tier Picker',
+      step1Title: 'Pick the Right ChatGPT Plan in 3 Questions',
+      step1Desc: 'All 4 live tiers included (Plus / Pro 5x / Pro 20x / Pro 50x).',
+      recPill: 'Recommended Match',
+      recCta: 'Check Live MT01 Quote →',
+      recFootnote: 'When unsure, start one tier lower: eligible monthly web accounts can upgrade anytime with prorated credit. Subject to live locked quote at checkout on the official site.',
+      step2Tag: 'Step 02 · Prorated Upgrade Estimator',
+      step2Title: 'Slide Unused Days to Estimate Net Upgrade Cost',
+      step2Desc: 'Applies to eligible monthly personal web plans only; App Store / Google Play / annual plans excluded.',
+      curTierLabel: 'Current Monthly Plan',
+      tgtTierLabel: 'Target Higher Plan',
+      daysLeftLabel: 'Days Left in Current Cycle',
+      daysUnit: 'days',
+      kpiPay: 'Prorated Upgrade Due Today (Est.)',
+      kpiCredit: 'Unused-Day Credit (Rounded ¥)',
+      kpiSave: 'Saved vs. Starting Over Today',
+      barWaste: 'Start over today (full price)',
+      barSmart: 'Prorated upgrade today (fresh 30d)',
+      prorateNote: 'Linear 30-day estimate rounded to the nearest CNY. For reference only; actual upgrade price is subject to live account check and locked checkout quote on the official site.',
+      step3Tag: 'Step 03 · Native Picker Skill',
+      step3Title: 'Want to try the <em>coolest way to recharge</em>?',
+      step3Desc: 'Works in Codex, Antigravity, Cursor, and Claude Code for anyone—native picker cards, free 10s check first, zero passwords, check data stays out of chat.',
+      copyBtn: 'Copy',
+      copiedBtn: 'Copied ✓',
+      mainCta: 'Auto-apply MT01 · Go to Direct Top-Up →',
+      checkCta: 'Run Free 10s Account Check',
+      ctaNote: 'Zero passwords · SHA-256 verified installer · Zero-fee full refund on verified zero-charge platform failures · Subject to live locked quote at checkout.',
+      footLeft: 'Meet Tomorrow AI · Zero-tracker static utility',
+      footRight: 'Code MT01 · Plus ¥138 / 5x ¥698 / 20x ¥1,388 / 50x ¥3,488 (ref)',
+      savePrefix: 'Save ¥',
+      origPrefix: 'List ¥',
+      dayPrefix: '',
+      daySuffix: 'd left',
+    },
+  };
+
+  const QUIZ = [
+    {
+      key: 'scene',
+      qZh: '平时主要拿 ChatGPT 做什么？',
+      qEn: 'What is your primary workflow?',
+      opts: [
+        { val: 0, tZh: '写作办公与日常问答', dZh: '周报、润色、查资料', tEn: 'Writing & Q&A', dEn: 'Docs, emails, research' },
+        { val: 1, tZh: '高频推理与日常写代码', dZh: 'Codex / 长文档连续作业', tEn: 'Daily Coding & Reasoning', dEn: 'Codex & long docs' },
+        { val: 2, tZh: '多项目并发与代理流程', dZh: '重度开发 / 多任务并行', tEn: 'Multi-Project Agents', dEn: 'Parallel heavy workflows' },
+        { val: 3, tZh: '全天候满载 / 小团队算力', dZh: '极高频并发不间断', tEn: 'All-Day / Team Scale', dEn: 'Peak continuous load' },
+      ],
+    },
+    {
+      key: 'limit',
+      qZh: '最近一个月多久撞一次额度上限？',
+      qEn: 'How often do you hit usage limits?',
+      opts: [
+        { val: 0, tZh: '几乎不撞或偶尔一次', dZh: '当前强度很轻松', tEn: 'Rarely or never', dEn: 'Comfortable headroom' },
+        { val: 1, tZh: '每周 2–3 次被打断', dZh: '干到一半要等重置', tEn: '2–3 times a week', dEn: 'Waiting breaks flow' },
+        { val: 2, tZh: '几乎每天都触顶', dZh: '急需更高并发额度', tEn: 'Almost daily', dEn: 'Need real headroom' },
+        { val: 3, tZh: '连 20x 都会不够烧', dZh: '需要最高档满血配额', tEn: 'Outgrowing Pro 20x', dEn: 'Need maximum tier' },
+      ],
+    },
+    {
+      key: 'budget',
+      qZh: '这个月可接受的算力预算区间？',
+      qEn: 'Preferred monthly budget range (CNY)?',
+      opts: [
+        { val: 0, tZh: '¥150 以内试水', dZh: '先轻装跑通再说', tEn: 'Under ¥150', dEn: 'Start lean' },
+        { val: 1, tZh: '¥700 左右主力档', dZh: '追求效率与性价比平衡', tEn: 'Around ¥700', dEn: 'Balanced power' },
+        { val: 2, tZh: '¥1,400 左右重度投入', dZh: '效率变现大于订阅费', tEn: 'Around ¥1,400', dEn: 'ROI-driven output' },
+        { val: 3, tZh: '预算充足，只要不断流', dZh: '时间比钱更值钱', tEn: 'No ceiling, zero stops', dEn: 'Time matters most' },
+      ],
+    },
+  ];
+
+  const state = {
+    lang: 'zh',
+    theme: 'light',
+    quiz: { scene: 1, limit: 1, budget: 1 },
+    curTier: 'plus',
+    tgtTier: 'pro-5x',
+    days: 25,
+    os: 'sh',
+  };
+
+  const CMDS = {
+    sh: 'curl -fsSL https://meettomorrowai.com/skill/install.sh | bash',
+    ps: 'irm https://meettomorrowai.com/skill/install.ps1 | iex',
+  };
+
+  const fmt = (n) => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const fmtInt = (n) => n.toLocaleString('en-US');
+
+  function getRecommendedTier() {
+    const score = state.quiz.scene * 1.15 + state.quiz.limit * 1.1 + state.quiz.budget * 0.9;
+    if (score >= 7.6) return TIERS[3];
+    if (score >= 5.0) return TIERS[2];
+    if (score >= 2.2) return TIERS[1];
+    return TIERS[0];
+  }
+
+  function reasonText(tier) {
+    const zhMap = {
+      plus: '你当前的频率与预算正适合从 Plus 起步，每天不到 5 块钱就能独享原号记忆与 Projects；如果哪天业务猛增，随时按剩余天数补差升 Pro 5x。',
+      'pro-5x': '你已经进入高频推理或日常连续使用阶段，Plus 容易频繁打断心流；Pro 5x 在稳定性与性价比之间最均衡，真不够再补差上 20x。',
+      'pro-20x': '你有多项目并发或长周期代理工作流需求，Pro 20x 能给你充裕的连续输出空间，避免关键交付期被限额卡住。',
+      'pro-50x': '你的算力需求已达到全天候高并发级别，直接上 Pro 50x 满血旗舰更省时间（支付宝 / USDT BEP20 可用渠道以结账页当下开放为准）。',
+    };
+    const enMap = {
+      plus: 'Plus matches your current pace cleanly—under ¥5/day for your own private account, chats, and Projects. Upgrade anytime later with prorated credit.',
+      'pro-5x': 'You are ready for sustained daily reasoning and coding. Pro 5x hits the sweet spot between uninterrupted flow and cost.',
+      'pro-20x': 'Multi-project and long agent sessions benefit heavily from Pro 20x headroom so deadlines never stall on rate limits.',
+      'pro-50x': 'Your workload calls for peak continuous concurrency. Pro 50x maximizes output (Alipay / USDT BEP20 availability shown live at checkout).',
+    };
+    return state.lang === 'zh' ? zhMap[tier.id] : enMap[tier.id];
+  }
+
+  function renderTierBar() {
+    const rec = getRecommendedTier();
+    const d = I18N[state.lang];
+    const bar = document.getElementById('tier-bar');
+    bar.innerHTML = TIERS.map((tr) => `
+      <button type="button" class="tier-tile ${tr.id === rec.id ? 'active' : ''}" data-pick-tier="${tr.id}" style="text-align:left;">
+        <div class="tt-head">
+          <span class="tt-name">${tr.name}</span>
+          <span class="tt-badge">${state.lang === 'zh' ? tr.badgeZh : tr.badgeEn}</span>
+        </div>
+        <div class="tt-price">¥${fmtInt(tr.price)}<span class="tt-orig">¥${fmtInt(tr.orig)}</span></div>
+        <span class="tt-save">${d.savePrefix}${tr.save}</span>
+        <div class="tt-fit">${state.lang === 'zh' ? tr.fitZh : tr.fitEn}</div>
+      </button>
+    `).join('');
+    bar.querySelectorAll('[data-pick-tier]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-pick-tier');
+        const idx = TIERS.findIndex((t) => t.id === id);
+        state.quiz = { scene: idx, limit: idx, budget: idx };
+        renderQuiz();
+        renderTierBar();
+        renderResult();
+      });
+    });
+  }
+
+  function renderQuiz() {
+    const wrap = document.getElementById('quiz-questions');
+    wrap.innerHTML = QUIZ.map((q, qi) => `
+      <div class="q-block">
+        <div class="q-label">
+          <span class="q-num">${qi + 1}</span>
+          <span>${state.lang === 'zh' ? q.qZh : q.qEn}</span>
+        </div>
+        <div class="q-opts">
+          ${q.opts.map((o) => `
+            <button type="button" class="opt-btn" data-q="${q.key}" data-v="${o.val}" aria-pressed="${state.quiz[q.key] === o.val}">
+              <span class="opt-t">${state.lang === 'zh' ? o.tZh : o.tEn}</span>
+              <span class="opt-d">${state.lang === 'zh' ? o.dZh : o.dEn}</span>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    `).join('');
+    wrap.querySelectorAll('.opt-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.quiz[btn.dataset.q] = Number(btn.dataset.v);
+        renderQuiz();
+        renderTierBar();
+        renderResult();
+      });
+    });
+  }
+
+  function renderResult() {
+    const tier = getRecommendedTier();
+    const recIdx = TIERS.findIndex((t) => t.id === tier.id);
+    const d = I18N[state.lang];
+    document.getElementById('rec-name').textContent = tier.name;
+    document.getElementById('rec-price').textContent = `¥${fmt(tier.price)}`;
+    document.getElementById('rec-orig').textContent = `${d.origPrefix}${fmtInt(tier.orig)}`;
+    document.getElementById('rec-save').textContent = `${d.savePrefix}${tier.save}`;
+    document.getElementById('rec-reason').textContent = reasonText(tier);
+
+    const budgetNote = document.getElementById('rec-budget-note');
+    if (recIdx > state.quiz.budget) {
+      const alt = TIERS[state.quiz.budget];
+      budgetNote.hidden = false;
+      budgetNote.textContent = state.lang === 'zh'
+        ? `提示：因所选使用强度较高，推荐 ${tier.name}（超出第 3 题预算偏好）。若想先控预算，可从预算内的 ${alt.name}（¥${fmtInt(alt.price)}）起步，不够再随时按天补差升档。`
+        : `Note: Your usage suggests ${tier.name} (above your Step 3 budget preference). To stay within budget first, start with ${alt.name} (¥${fmtInt(alt.price)}) and upgrade anytime with prorated credit.`;
+    } else {
+      budgetNote.hidden = true;
+      budgetNote.textContent = '';
+    }
+  }
+
+  function renderProration() {
+    const curCandidates = TIERS.slice(0, 3);
+    const curIdx = TIERS.findIndex((t) => t.id === state.curTier);
+    const tgtIdx = TIERS.findIndex((t) => t.id === state.tgtTier);
+    if (tgtIdx <= curIdx) {
+      state.tgtTier = TIERS[Math.min(3, curIdx + 1)].id;
+    }
+
+    const curWrap = document.getElementById('cur-tier-btns');
+    curWrap.innerHTML = curCandidates.map((tr) => `
+      <button type="button" class="pick-btn" data-cur="${tr.id}" aria-pressed="${state.curTier === tr.id}">${tr.name}</button>
+    `).join('');
+    curWrap.querySelectorAll('[data-cur]').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.curTier = b.dataset.cur;
+        renderProration();
+      });
+    });
+
+    const tgtCandidates = TIERS.slice(1);
+    const newCurIdx = TIERS.findIndex((t) => t.id === state.curTier);
+    const tgtWrap = document.getElementById('tgt-tier-btns');
+    tgtWrap.innerHTML = tgtCandidates.map((tr) => {
+      const idx = TIERS.findIndex((t) => t.id === tr.id);
+      const disabled = idx <= newCurIdx;
+      return `<button type="button" class="pick-btn" data-tgt="${tr.id}" ${disabled ? 'disabled' : ''} aria-pressed="${state.tgtTier === tr.id}">${tr.name}</button>`;
+    }).join('');
+    tgtWrap.querySelectorAll('[data-tgt]').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.tgtTier = b.dataset.tgt;
+        renderProration();
+      });
+    });
+
+    const curObj = TIERS.find((t) => t.id === state.curTier);
+    const tgtObj = TIERS.find((t) => t.id === state.tgtTier);
+    const credit = Math.round((curObj.price * state.days) / 30);
+    const todayWaste = tgtObj.price;
+    const todaySmart = Math.max(0, tgtObj.price - credit);
+    const savedToday = todayWaste - todaySmart;
+    const smartPct = Math.max(4, Math.round((todaySmart / todayWaste) * 1000) / 10);
+
+    document.getElementById('days-val').textContent = String(state.days);
+    document.getElementById('days-slider').value = String(state.days);
+    document.getElementById('out-diff').textContent = `≈ ¥${fmt(todaySmart)}`;
+    document.getElementById('out-credit').textContent = `− ¥${fmt(credit)}`;
+    document.getElementById('out-save').textContent = `≈ ¥${fmt(savedToday)}`;
+    document.getElementById('bar-waste-val').textContent = `¥${fmt(todayWaste)}`;
+    document.getElementById('bar-smart-val').textContent = `≈ ¥${fmt(todaySmart)}`;
+    document.getElementById('bar-waste').style.width = '100%';
+    document.getElementById('bar-smart').style.width = `${smartPct}%`;
+
+    const d = I18N[state.lang];
+    const quickDays = [25, 20, 15, 10, 5];
+    const qdWrap = document.getElementById('quick-days');
+    qdWrap.innerHTML = quickDays.map((day) => `
+      <button type="button" class="qd-btn ${state.days === day ? 'active' : ''}" data-day="${day}">${d.dayPrefix}${day}${d.daySuffix}</button>
+    `).join('');
+    qdWrap.querySelectorAll('[data-day]').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.days = Number(b.dataset.day);
+        renderProration();
+      });
+    });
+  }
+
+  function applyI18n() {
+    const d = I18N[state.lang];
+    document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
+    document.documentElement.dataset.lang = state.lang;
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (d[key] !== undefined) el.textContent = d[key];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-html');
+      if (d[key] !== undefined) el.innerHTML = d[key];
+    });
+    document.getElementById('lang-zh').setAttribute('aria-pressed', String(state.lang === 'zh'));
+    document.getElementById('lang-en').setAttribute('aria-pressed', String(state.lang === 'en'));
+    renderTierBar();
+    renderQuiz();
+    renderResult();
+    renderProration();
+  }
+
+  function applyTheme(theme) {
+    state.theme = theme;
+    document.documentElement.dataset.theme = theme;
+    document.getElementById('theme-icon').textContent = theme === 'dark' ? '☀' : '☾';
+  }
+
+  document.getElementById('lang-zh').addEventListener('click', () => { state.lang = 'zh'; applyI18n(); });
+  document.getElementById('lang-en').addEventListener('click', () => { state.lang = 'en'; applyI18n(); });
+  document.getElementById('theme-toggle').addEventListener('click', () => {
+    applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+  });
+  document.getElementById('days-slider').addEventListener('input', (e) => {
+    state.days = Number(e.target.value);
+    renderProration();
+  });
+
+  document.getElementById('os-sh').addEventListener('click', () => {
+    state.os = 'sh';
+    document.getElementById('os-sh').setAttribute('aria-pressed', 'true');
+    document.getElementById('os-ps').setAttribute('aria-pressed', 'false');
+    document.getElementById('install-cmd').textContent = CMDS.sh;
+  });
+  document.getElementById('os-ps').addEventListener('click', () => {
+    state.os = 'ps';
+    document.getElementById('os-ps').setAttribute('aria-pressed', 'true');
+    document.getElementById('os-sh').setAttribute('aria-pressed', 'false');
+    document.getElementById('install-cmd').textContent = CMDS.ps;
+  });
+
+  document.getElementById('copy-cmd-btn').addEventListener('click', async () => {
+    const btn = document.getElementById('copy-cmd-btn');
+    const cmd = CMDS[state.os];
+    try {
+      await navigator.clipboard.writeText(cmd);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = cmd;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    btn.classList.add('copied');
+    btn.textContent = I18N[state.lang].copiedBtn;
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      btn.textContent = I18N[state.lang].copyBtn;
+    }, 1800);
+  });
+
+  applyTheme('light');
+  applyI18n();
+})();
+</script>
+</body>
+</html>

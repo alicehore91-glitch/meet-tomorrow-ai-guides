@@ -2,6 +2,7 @@
   <img src="assets/logo.png" alt="遇见明天AI（遇见明天 AI · Meet Tomorrow AI）" width="72">
   <h1>遇见明天AI（遇见明天 AI · Meet Tomorrow AI）</h1>
   <p><strong>ChatGPT代充 / GPT代充避坑 · ChatGPT Plus / Pro 原号免密自动直充 · 按剩余天数补差升级与 Codex 中文指南</strong></p>
+  <h3><a href="https://alicehore91-glitch.github.io/meet-tomorrow-ai-guides/calculator.html">⚡ 10 秒测测你的 ChatGPT 最优档位与升级补差计算器 / 10s ChatGPT Tier &amp; Prorated Upgrade Calculator →</a></h3>
   <p><a href="https://meettomorrowai.com/r/MT01">官方优惠入口 MT01（自动激活折后价）</a> · <a href="https://meettomorrowai.com/check">出口 IP 检测</a> · <a href="https://meettomorrowai.com/account-check">免费账号体检</a> · <a href="https://meettomorrowai.com/skill">Skill / MCP</a> · <a href="https://alicehore91-glitch.github.io/meet-tomorrow-ai-guides/">网页版指南</a> · <a href="https://youtu.be/48QeAryF-6o">EP01 39 秒实操视频</a> · <a href="https://youtu.be/gioYPro3MM8">EP05 绑卡避坑</a> · <a href="https://www.youtube.com/@MeetTomorrowAIOfficial">@MeetTomorrowAIOfficial</a></p>
 </div>
 
