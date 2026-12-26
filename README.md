@@ -3,7 +3,7 @@
   <h1>遇见明天AI / 遇见明天 AI / Meet Tomorrow AI</h1>
   <p><strong>ChatGPT代充 / GPT代充避坑 · ChatGPT Plus / Pro 原号免密自动直充 · 按剩余天数补差升级与 Codex 中文指南</strong></p>
   <h3><a href="https://alicehore91-glitch.github.io/meet-tomorrow-ai-guides/calculator/">🧮 免费工具：ChatGPT 四档选型 &amp; 剩余天数净补差计算器 →</a></h3>
-  <p><a href="https://alicehore91-glitch.github.io/meet-tomorrow-ai-guides/guides/">📚 最新 13 篇中文热搜实战指南索引</a> · <a href="https://meettomorrowai.com/r/MT01">官方优惠入口 MT01（自动激活折后价）</a> · <a href="https://meettomorrowai.com/check">出口 IP 检测</a> · <a href="https://meettomorrowai.com/account-check">免费账号体检</a> · <a href="https://meettomorrowai.com/skill">Skill / MCP</a> · <a href="https://alicehore91-glitch.github.io/meet-tomorrow-ai-guides/">网页版指南</a> · <a href="https://youtu.be/48QeAryF-6o">EP01 39 秒实操视频</a> · <a href="https://youtu.be/gioYPro3MM8">EP05 绑卡避坑</a> · <a href="https://www.youtube.com/@MeetTomorrowAIOfficial">@MeetTomorrowAIOfficial</a></p>
+  <p><a href="https://alicehore91-glitch.github.io/meet-tomorrow-ai-guides/guides/">📚 最新 13 篇中文热搜实战指南索引</a> · <a href="https://meettomorrowai.com/r/MT01">官方优惠入口 MT01（自动激活折后价）</a> · <a href="https://meettomorrowai.com/check">出口 IP 检测</a> · <a href="https://meettomorrowai.com/account-check">免费账号体检</a> · <a href="https://meettomorrowai.com/skill">Skill / MCP</a> · <a href="https://alicehore91-glitch.github.io/meet-tomorrow-ai-guides/">网页版指南</a> · <a href="https://youtu.be/rPsQJUFdM0Q">EP01 39 秒实操视频</a> · <a href="https://youtu.be/jziEnRuov7k">EP05 绑卡避坑</a> · <a href="https://www.youtube.com/@MeetTomorrowAIOfficial">@MeetTomorrowAIOfficial</a></p>
 </div>
 
 > **MT01 人民币参考优惠价（通过 `https://meettomorrowai.com/r/MT01` 自动激活）**：Plus **¥138**（原 ¥168）· Pro 5x **¥698**（原 ¥768）· Pro 20x **¥1,388**（原 ¥1,588）· Pro 50x **¥3,488**（原 ¥3,688）。独立第三方服务（非 OpenAI 官方），**最终应付金额以官网结账页实时锁定报价为准**，开放支付渠道（支付宝 / USDT BEP20）亦以结账页实时显示为准。
@@ -28,8 +28,8 @@
 
 ## 📺 官方实操视频演示（EP01 & EP05）
 
-- ▶ **EP01（39 秒高清实操）**：[ChatGPT Plus / Pro 原号安全直充全流程](https://youtu.be/48QeAryF-6o) — 0 密码原号直充，支持支付宝 / USDT（以结账页实时开放渠道为准），片尾含官方优惠码 `MT01`。
-- ▶ **EP05（绑卡被拒避坑）**：[ChatGPT 绑卡被拒？别再折腾高溢价野卡，3 分钟原号直充](https://youtu.be/gioYPro3MM8) — 拆解海外卡拒付、预付野卡停充与低价兑换卡密风险，单次按月买断不绑个人卡。
+- ▶ **EP01（39 秒高清实操）**：[ChatGPT Plus / Pro 原号安全直充全流程](https://youtu.be/rPsQJUFdM0Q) — 0 密码原号直充，支持支付宝 / USDT（以结账页实时开放渠道为准），片尾含官方优惠码 `MT01`。
+- ▶ **EP05（绑卡被拒避坑）**：[ChatGPT 绑卡被拒？别再折腾高溢价野卡，3 分钟原号直充](https://youtu.be/jziEnRuov7k) — 拆解海外卡拒付、预付野卡停充与低价兑换卡密风险，单次按月买断不绑个人卡。
 - 🎬 **官方 YouTube 频道**：[@MeetTomorrowAIOfficial](https://www.youtube.com/@MeetTomorrowAIOfficial)
 - 🎟️ **官方优惠入口**：[MT01 · meettomorrowai.com/r/MT01](https://meettomorrowai.com/r/MT01)
 
